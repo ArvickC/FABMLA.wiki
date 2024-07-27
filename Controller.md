@@ -11,6 +11,8 @@ public class SpecificController : ABMController {}
 ## Properties
 The Agent class includes properties that are required to be defined. These include `simulationAgent` and `agentAmount`. Both properties **must** be defined through Unity3D's GUI. The `simulationAgent` property is a reference to the _Prefab_ of an agent — it **must** contain the `Agent` class. The `agentAmount` is the number of agents the controller summons.
 
+<img width="329" alt="image" src="https://github.com/user-attachments/assets/0dc8e992-9d61-4260-82b6-ef87383ebd88">
+
 ### `Agents` Reference
 The Agent class also includes a reference to all [agents](https://github.com/ArvickC/FABMLA/wiki/Agent) in a scene. To access this property use the list `agents`. For example:
 ```C#
