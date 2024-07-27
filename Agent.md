@@ -5,7 +5,7 @@ The `Agent` class manages a singular agent in a simulation. With FABMLA as a bas
 When creating a custom, simulation-specific agent, you should inherit this class and design it to fit the needs of a simulation, as below:
 ```C#
 using Unity.MLAgents;
-class SpecificAgent : Agent {}
+class SpecificAgent : ABMAgent {}
 ```
 ## Properties
 The `Agent` class includes properties that are required to be overridden. These include `vectorObservationSpaceSize`, `vectorStackSize`, and `behaviorName`. You can override them using the convention below:
