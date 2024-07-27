@@ -24,7 +24,7 @@ Debug.Log(controller.agentAmount); // Log the amount of agents in the scene
 ```
 
 ### Actions Buffer
-The final core property of the `Agent` class is the `actions` buffer. This buffer contains the actions outputted by the NN brain and are intended to be used in the [`Step()`](https://github.com/ArvickC/FABMLA/wiki/Agent#Step()) method. Using the `actions` buffer is the same convention as in [ML-Agents](https://github.com/Unity-Technologies/ml-agents):
+The final core property of the `Agent` class is the `actions` buffer. This buffer contains the actions outputted by the NN brain and are intended to be used in the [`Step()`](https://github.com/ArvickC/FABMLA/wiki/Agent#Step) method. Using the `actions` buffer is the same convention as in [ML-Agents](https://github.com/Unity-Technologies/ml-agents):
 ```C#
 float x = actions.ContinuousActions[0];
 ```
