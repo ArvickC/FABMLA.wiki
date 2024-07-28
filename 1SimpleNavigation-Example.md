@@ -1,5 +1,5 @@
 # Overview
-This page is a tutorial. It will you through the basics of FABMLA and ML-Agents, and how to replicate our [1SimpleNavigation](https://github.com/ArvickC/FABMLA/tree/main/Assets/1SimpleNavigation) example in a step-by-step fashion.
+This page is a tutorial. It will you through the basics of FABMLA and ML-Agents, and how to replicate our [1SimpleNavigation](https://github.com/ArvickC/FABMLA/tree/main/Assets/1SimpleNavigation) example in a step-by-step fashion. For a detailed description of FABMLA as a whole, visit the other pages of this wiki.
 
 This example instantiates a number of agents (depicted by the user). The goal of the Agent (seen as white) is to navigate towards a target (seen as yellow). 
 
