@@ -152,12 +152,31 @@ In this section, we created the `agent` class of our Simple Navigation simulatio
 ## Setup
 Create a new script, and call it "SimpleNavController.cs". Delete the given methods and implement the [`ABMController`](https://github.com/ArvickC/FABMLA/wiki/Controller) class.
 
-As we discuss in the [following section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#discussion-goals-actions-and-observations-1), . The `SimpleNavController` class should look as the following:
+As we discuss in the [following section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#discussion-goals-actions-and-observations-1), we want the episode to end if the agent goes out of bounds, in this case, we need a radius - which we will set to 5. We also need to reset the position of our target, in this case, we need a reference to it. The `SimpleNavController` class should look as the following:
 ```C#
 public class SimpleNavController : ABMController {
     public float boundsRadius = 5f;
     public GameObject target;
-    int step = 0;
-    bool reachedTarget;
 }
 ```
+
+## Discussion: Goals, Actions, and Observations
+The goal of this Controller is to manage components within the simulation. In order to do so, the controller must:
+
+1. Randomize the position of the target each episode
+2. Reward the agent based on its position to the target
+3. End the episode and reward the agent if the agent reaches the target
+4. End the episode if the agent goes out of bounds
+5. End the episode if the agent reaches max step count
+
+## Setup Episode
+Previously, we discussed the `SimpleNavController`'s responsibility of randomizing the position of the target each episode. With our reference to the `target` gameobject, we can override the [`SetupEpisode()`](https://github.com/ArvickC/FABMLA/wiki/Controller#setupepisode) method and randomize the target. 
+
+Let's create a `RandomRadius(float margin)` function to pick a random position within the radius with a `margin`.
+```C#
+public float RandomRadius(float margin) {
+    return UnityEngine.Random.Range(-boundsRadius+margin, boundsRadius-margin);
+}
+```
+
+
