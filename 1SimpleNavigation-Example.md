@@ -127,3 +127,23 @@ public override void CollectObservations(VectorSensor sensor) { // Total -> 3 + 
     sensor.AddObservation(((SimpleNavController)controller).target.transform.localPosition); // Vector3 -> 3
 }
 ```
+
+## Actions
+To execute actions in FABMLA, we must override the [`Step()`](https://github.com/ArvickC/FABMLA/wiki/Agent#step) method. As previously discussed, our agent needs the ability to move in all three axes of 3D space. To do this, we will allow our agent to make three continuous actions (one for each axis). We will store these actions in a vector, and apply that vector to our Rigidbody's velocity.
+> NOTE: When overriding the `Step()` function, we must keep `base.Step();`. For more information, see [`Step()`](https://github.com/ArvickC/FABMLA/wiki/Agent#step).
+
+```C#
+public override void Step() {
+    base.Step();
+        
+    Vector3 controlSignal = Vector3.zero;
+    // 3 continuous actions
+    controlSignal.x = actions.ContinuousActions[0];
+    controlSignal.y = actions.ContinuousActions[1];
+    controlSignal.z = actions.ContinuousActions[2];
+    rb.AddForce(controlSignal * 10f);
+}
+```
+
+## Summary
+In this section, we created the `agent` class of our Simple Navigation simulation and discussed its behavior. The final agent class should look like [this](https://github.com/ArvickC/FABMLA/blob/main/Assets/1SimpleNavigation/SimpleNavAgent.cs).
