@@ -179,4 +179,74 @@ public float RandomRadius(float margin) {
 }
 ```
 
+We can now use this method in our `SetupEpisode()` method:
+```C#
+protected override void SetupEpisode() {
+    target.transform.localPosition = new Vector3(RandomRadius(1.5f), RandomRadius(1.5f), RandomRadius(1.5f)); // Spawn Randomly
+}
+```
 
+## Rewarding our Agent
+Previously, we discussed rewarding our agent based on its proximity to the target. To do this, we must determine the distance between our agent and the target. Let's write a function `Distance(ABMAgent a, Vector3 t)`:
+```C#
+private float Distance(ABMAgent a, Vector3 t) {
+    return Vector3.Distance(a.transform.localPosition, t);
+}
+```
+
+We can now use this method when overriding the [`CalculateReward(ABMAgent a)`](https://github.com/ArvickC/FABMLA/wiki/Controller#calculaterewardabmagent-agent):
+```C#
+protected override void CalculateReward(ABMAgent agent) {
+    agent.AddReward(1f / (Distance(agent, target.transform.localPosition)+0.1f));
+}
+```
+
+## Episode Management
+The final responsibility for our controller is to end the episode on the following cases:
+1. End the episode and reward the agent if the agent reaches the target
+2. End the episode if the agent goes out of bounds
+3. End the episode if the agent reaches max step count
+
+Let's override the [`EndCase()`](https://github.com/ArvickC/FABMLA/wiki/Controller#endcase) method and add our cases. 
+
+The first case is if our agent reaches the target. We should loop through our [`agents`](https://github.com/ArvickC/FABMLA/wiki/Controller#agents-reference) list and check if their distance to the target is under a certain threshold (`<1.5f`). Luckily, we created a `Distance()` method earlier, let's use this in our check.
+```C#
+protected override void EndCase() {
+    bool isEnd = false;
+    agents.ToList().ForEach(a => {
+        if(isEnd) return;
+
+        if(Distance(a, target.transform.localPosition) < 1.5f) { a.AddReward(1.0f); isEnd = true; EndAll(); } // Reached target
+    });
+}
+```
+
+The next case we have to handle is if our agent goes out of bounds. We can also use our `Distance()` method for this, and check the distance from `(0, 0, 0)` against the `boundsRadius`.
+```C#
+if(Distance(a, new Vector3(0, 0, 0)) > boundsRadius) { isEnd = true; EndAll(); } // Out of bounds
+```
+
+The last case we must handle is if the max step count is reached. We can utilize the `StepCount` property and `MaxStep` property:
+```C#
+if(a.MaxStep > 0 && a.StepCount >= a.MaxStep) { isEnd = true; EndAll(); } // Max stepcount reached
+```
+
+All together, the method should look like:
+```C#
+protected override void EndCase() {
+    bool isEnd = false;
+    agents.ToList().ForEach(a => {
+        step = a.StepCount;
+        if(isEnd) return;
+
+        if(a.MaxStep > 0 && a.StepCount >= a.MaxStep) { isEnd = true; EndAll(); } // Max stepcount reached
+        if(Distance(a, new Vector3(0, 0, 0)) > boundsRadius) { isEnd = true; EndAll(); } // Out of bounds
+        if(Distance(a, target.transform.localPosition) < 1.5f) { a.AddReward(1.0f); isEnd = true; EndAll(); } // Reached target
+    });
+}
+```
+
+> NOTE: All of the above cases used `EndAll();` to learn more about this method, see [here](https://github.com/ArvickC/FABMLA/wiki/Controller#endall).
+
+## Summary
+In this section, we created the `Controller` class of our Simple Navigation simulation and discussed its behavior. The final controller class should look like [this](https://github.com/ArvickC/FABMLA/blob/main/Assets/1SimpleNavigation/SimpleNavController.cs).
