@@ -107,3 +107,23 @@ public class SimpleNavAgent : ABMAgent {
     public override void OnEpisodeBegin() { ResetAgent(); }
 }
 ```
+
+## Observations
+Previously, we discussed the agent's need to observe:
+1. its position (Vector3)
+2. target position (Vector3)
+
+Override the [`CollectObservations(VectorSensor sensor)`](https://github.com/ArvickC/FABMLA/wiki/Agent#collectobservationsvectorsensor-sensor) method and add the following observations: 
+
+1. `this.transform.localPosition` - agent's position
+2. `((SimpleNavController)controller).target.transform.localPosition` - target's position
+
+> NOTE: We have not created the `SimpleNavController` class, however, we will look at this in a [later section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#Controller)
+
+After doing this, our `CollectObservations()` method should look like:
+```C#
+public override void CollectObservations(VectorSensor sensor) { // Total -> 3 + 3 = 6
+    sensor.AddObservation(this.transform.localPosition); // Vector3 -> 3
+    sensor.AddObservation(((SimpleNavController)controller).target.transform.localPosition); // Vector3 -> 3
+}
+```
