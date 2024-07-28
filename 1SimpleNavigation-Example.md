@@ -27,7 +27,7 @@ Create a new material, and call it "Bounds". Adjust the colors and material to y
 ## Setup
 Create a new script, and call it "SimpleNavAgent.cs". Delete the given methods and implement the [`ABMAgent`](https://github.com/ArvickC/FABMLA/wiki/Agent) class. The `ABMAgent` class requires to define some [properties](https://github.com/ArvickC/FABMLA/wiki/Agent#properties).
 
-As we discuss in the [following section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#discussion-goals-actions-and-observations), our `vectorObservationSpaceSize` must equal 6. Since we only want 1 stack of observations, `vectorStackSize` must equal 1. Finally, we should set the `behaviorName` to "SimpleNavAgent" (this will be useful when training the agent). For more information on these properties see [BehaviorParameters](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html). The `NavAgent` class should look as the following:
+As we discuss in the [following section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#discussion-goals-actions-and-observations), our `vectorObservationSpaceSize` must equal 6. Since we only want 1 stack of observations, `vectorStackSize` must equal 1. Finally, we should set the `behaviorName` to "SimpleNavAgent" (this will be useful when training the agent). For more information on these properties see [BehaviorParameters](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html). The `SimpleNavAgent` class should look as the following:
 
 ```C#
 using System;
@@ -147,3 +147,17 @@ public override void Step() {
 
 ## Summary
 In this section, we created the `agent` class of our Simple Navigation simulation and discussed its behavior. The final agent class should look like [this](https://github.com/ArvickC/FABMLA/blob/main/Assets/1SimpleNavigation/SimpleNavAgent.cs).
+
+# Controller
+## Setup
+Create a new script, and call it "SimpleNavController.cs". Delete the given methods and implement the [`ABMController`](https://github.com/ArvickC/FABMLA/wiki/Controller) class.
+
+As we discuss in the [following section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#discussion-goals-actions-and-observations-1), . The `SimpleNavController` class should look as the following:
+```C#
+public class SimpleNavController : ABMController {
+    public float boundsRadius = 5f;
+    public GameObject target;
+    int step = 0;
+    bool reachedTarget;
+}
+```
