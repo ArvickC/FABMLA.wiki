@@ -250,3 +250,38 @@ protected override void EndCase() {
 
 ## Summary
 In this section, we created the `Controller` class of our Simple Navigation simulation and discussed its behavior. The final controller class should look like [this](https://github.com/ArvickC/FABMLA/blob/main/Assets/1SimpleNavigation/SimpleNavController.cs).
+
+# Set the scene
+Now that we have developed the parts of our simulation, it is time to put everything together. We set the Camera and Directional light in a [previous section](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#environment-setup). Note: in this tutorial, we are going to be utilizing [ProBuilder](https://unity.com/features/probuilder). While this is **not required**, it does help with the environment development process, especially with more complex environments.
+
+## Bounds Box
+Create a new ProBuilder Cube and rename it to "Bounds Box". Previously, we set our [`boundsRadius`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#setup-1) to `5f`, this means the size of our Bounds should be double that. Set the size of this cube to 10x10x10. 
+
+We want our bounds to be centered, to do this, select "Center Pivot" in the ProBuidler window and adjust the transform of the Bounds Box to `(0, 0, 0)`.
+
+<img width="329" alt="image (9)" src="https://github.com/user-attachments/assets/7b2b29f2-e9a0-4aac-8e64-01d00b97cf33">
+
+Finally, we want to adjust the material and collider of this box. We want _nothing_ to collide with our bounds, in this case, disable the "Mesh Collider" component. To set the material, change the material in the "Mesh Renderer Component".
+
+The Components of the "Bounds Box" should look like:
+
+<img width="329" alt="image" src="https://github.com/user-attachments/assets/bef34153-cdaf-419a-9497-a83979e5430d">
+
+## Target
+Create a **Unity3D** cube and adjust its material. Set its transform position to `(0, 0, 0)`. If it comes with a "Box Collider" component, ensure this is _disabled_. Since all target management is conducted in our [Controller](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example#Controller), this is all we need to do for our target.
+
+<img width="329" alt="image" src="https://github.com/user-attachments/assets/5676ff4b-2f5d-4e97-a6f3-142f92bf2fa8">
+
+## Agent
+Our Agent will be a simple sphere. Create a **Unity3D** sphere and set the transform position to `(0, 0, 0)`. If it comes with a "Sphere Collider" component, ensure this is _disabled_. 
+
+### Rigidbody
+As discussed [earlier](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#initialization) our Agent will use a Rigidbody component for its movements; add this component to our agent. Since gravity is not needed in this simulation, ensure it is _disabled_. Additionally, since our rotation is not making any rotational actions, _freeze_ our agent's rotation on all axes.
+
+<img width="329" alt="image" src="https://github.com/user-attachments/assets/d3da3c74-ab6c-4e4d-8a94-40138c96e550">
+
+### Agent Scripts
+Add our custom [`SimpleNavAgent.cs`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#agent) script to our Agent, this should also depend on a [`BehaviorParameters.cs`](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html), if this is not added automatically, add the `BehaviorParameters` component. For our Agent to make decisions, we need a `DecisionRequester`, add this to the Agent as well. Our Agent should now have the following components: `MeshRenderer`, `Rigidbody`, `DISABLED: Sphere Collider`, `BehaviorParameters`, `SimpleNavAgent`, and `DecisionRequester`.
+
+### BehaviorParameters
+
