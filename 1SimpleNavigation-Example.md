@@ -276,12 +276,29 @@ Create a **Unity3D** cube and adjust its material. Set its transform position to
 Our Agent will be a simple sphere. Create a **Unity3D** sphere and set the transform position to `(0, 0, 0)`. If it comes with a "Sphere Collider" component, ensure this is _disabled_. 
 
 ### Rigidbody
-As discussed [earlier](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#initialization) our Agent will use a Rigidbody component for its movements; add this component to our agent. Since gravity is not needed in this simulation, ensure it is _disabled_. Additionally, since our rotation is not making any rotational actions, _freeze_ our agent's rotation on all axes.
+As discussed [earlier](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#initialization) our Agent will use a Rigidbody component for its movements; add this component to our agent. Since gravity is not needed in this simulation, ensure it is _disabled_additionally, since our rotation is not making any rotational actions, _freeze_ our agent's rotation on all axes.
 
 <img width="329" alt="image" src="https://github.com/user-attachments/assets/d3da3c74-ab6c-4e4d-8a94-40138c96e550">
 
 ### Agent Scripts
-Add our custom [`SimpleNavAgent.cs`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#agent) script to our Agent, this should also depend on a [`BehaviorParameters.cs`](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html), if this is not added automatically, add the `BehaviorParameters` component. For our Agent to make decisions, we need a `DecisionRequester`, add this to the Agent as well. Our Agent should now have the following components: `MeshRenderer`, `Rigidbody`, `DISABLED: Sphere Collider`, `BehaviorParameters`, `SimpleNavAgent`, and `DecisionRequester`.
+Add our custom [`SimpleNavAgent.cs`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#agent) script to our Agent, this should also depend on a [`BehaviorParameters.cs`](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html), if this is not added automatically, add the `BehaviorParameters` component. For our Agent to make decisions, we need a `DecisionRequester`, add this to the Agent as well. Our Agent should now have the following components: `MeshRenderer`, `Rigidbody`, `DISABLED: Sphere Collider`, `BehaviorParameters`, `SimpleNavAgent`, and `DecisionRequester`. All components can have default settings except for the [Rigidbody](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#rigidbody) and [BehaviorParameters](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#BehaviorParameters).
 
 ### BehaviorParameters
+Next, we have to configure our [`BehaviorParameters`](https://docs.unity3d.com/Packages/com.unity.ml-agents@2.0/api/Unity.MLAgents.Policies.BehaviorParameters.html). Previously, we [discussed](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/_edit#actions) having **3** continuous actions and **0** discrete actions. Add these settings to our `BehaviorParameters`. Lastly, ensure the Behavior Type is on `Default`.
 
+<img width="317" alt="image (10)" src="https://github.com/user-attachments/assets/db3280cc-cb00-4a3e-a6f1-7dc2525f55b5">
+
+### Prefab
+To make our agent a _Prefab_, drag our GameObject into the Assets folder, it should turn blue in the Hierarchy (as below). Once this is complete, you can delete the Agent from the scene.
+
+<img width="197" alt="image" src="https://github.com/user-attachments/assets/2bc72ed4-d33e-465d-8d31-d2d947637c18">
+
+## Controller
+Our Controller will be an empty gameobject. Create this and set the transform position to `(0, 0, 0)`. Ensure it does not come with any component. Add the [`SimpleNavController`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#controller) script. Fill the variables through the Unity GUI. The final component should look like:
+
+<img width="325" alt="image" src="https://github.com/user-attachments/assets/273a644b-3b66-4f78-94d0-ca5df7981e71">
+
+# Training
+That is everything complete with FABMLA! The last step is to train your agent, you can do this by following [these instructions](https://github.com/bascoul/Ml-Agents/blob/master/docs/Training-ML-Agents.md#training-ml-agents), you can copy the [`config`](https://github.com/ArvickC/FABMLA/blob/main/config/simplenavagent.yaml) file for similar results, or [create your own](https://unity-technologies.github.io/ml-agents/Training-Configuration-File/). Note: The behavior name in this example is `SimpleNavAgent` as depicted in our [`Agent`](https://github.com/ArvickC/FABMLA/wiki/1SimpleNavigation-Example/#setup) script.
+
+![SimpleNav](https://github.com/user-attachments/assets/30af297f-ea54-42fb-b92d-270f89843dd7)
